@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Hub | Life Planner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+:root{
+    --bg:#F5EBE6;
+    --card:#FFFDF9;
+    --text:#43251F;
+    --muted:#987967;
+    --primary:#795548;
+    --secondary:#C4AA9B;
+    --border:#E7D8D1;
+    --soft:#EFE1D9;
+    --green:#75977B;
+    --red:#C46D65;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+body.dark{
+    --bg:#211B19;
+    --card:#302623;
+    --text:#F5E8DF;
+    --muted:#C2A99B;
+    --primary:#B18B76;
+    --secondary:#765D50;
+    --border:#493831;
+    --soft:#42332D;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:245px;
+    background:var(--card);
+    border-right:1px solid var(--border);
+    padding:28px 18px;
+    position:fixed;
+    height:100vh;
+    overflow-y:auto;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:var(--text);
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.logo span{
+    color:var(--muted);
+}
+
+.tagline{
+    text-align:center;
+    font-size:10px;
+    color:var(--muted);
+    margin-bottom:35px;
+}
+
+.menu-title{
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--muted);
+    margin:20px 10px 12px;
+}
+
+.nav button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:transparent;
+    color:var(--muted);
+    text-align:left;
+    font-size:13px;
+    font-weight:700;
+    border-radius:12px;
+    margin-bottom:7px;
+    transition:.3s;
+}
+
+.nav button:hover,
+.nav button.active{
+    background:var(--soft);
+    color:var(--text);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    width:calc(100% - 245px);
+    padding:30px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:28px;
+}
+
+.topbar h1{
+    font-size:25px;
+}
+
+.topbar p{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.theme{
+    border:none;
+    background:var(--card);
+    padding:12px;
+    border-radius:12px;
+    font-size:18px;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* WELCOME */
+
+.welcome{
+    background:linear-gradient(120deg,#987967,#C4AA9B);
+    color:white;
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    min-height:155px;
+}
+
+.welcome h2{
+    font-size:25px;
+}
+
+.welcome p{
+    font-size:13px;
+    margin-top:9px;
+}
+
+.welcome .emoji{
+    font-size:55px;
+}
+
+/* CARDS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:21px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    font-size:15px;
+    margin-bottom:16px;
+}
+
+.stat-title{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.stat-value{
+    font-size:25px;
+    font-weight:800;
+    margin-top:12px;
+}
+
+.brown{color:var(--primary);}
+.green{color:var(--green);}
+.red{color:var(--red);}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+/* BUTTONS */
+
+.btn{
+    background:var(--primary);
+    color:white;
+    padding:12px 19px;
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    font-size:12px;
+    transition:.3s;
+}
+
+.btn:hover{
+    opacity:.8;
+    transform:translateY(-2px);
+}
+
+.delete{
+    border:none;
+    background:#F5E4E0;
+    color:#A6534A;
+    padding:8px 11px;
+    border-radius:9px;
+}
+
+/* FORMS */
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-top:12px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:10px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    background:var(--bg);
+    color:var(--text);
+    font-size:13px;
+}
+
+textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+/* TASKS */
+
+.task-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.task-left{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.task-left input{
+    width:17px;
+    height:17px;
+    margin:0;
+    accent-color:var(--primary);
+}
+
+.task-item strong{
+    font-size:13px;
+}
+
+.task-item small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.done strong{
+    text-decoration:line-through;
+    opacity:.5;
+}
+
+.empty{
+    text-align:center;
+    padding:25px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* PROGRESS */
+
+.progress{
+    width:100%;
+    height:12px;
+    background:var(--soft);
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-bar{
+    height:100%;
+    background:var(--primary);
+    border-radius:20px;
+    width:0;
+    transition:.4s;
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:450px;
+    border-collapse:collapse;
+}
+
+th,td{
+    text-align:left;
+    padding:13px 10px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+th{
+    color:var(--muted);
+}
+
+/* NOTES */
+
+.notes-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.note{
+    background:var(--soft);
+    padding:18px;
+    border-radius:15px;
+    min-height:140px;
+    position:relative;
+    overflow-wrap:anywhere;
+}
+
+.note h4{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.note p{
+    font-size:12px;
+    white-space:pre-wrap;
+}
+
+.note button{
+    margin-top:12px;
+}
+
+/* TIMER */
+
+.timer{
+    background:linear-gradient(130deg,#E7D8D1,#C4AA9B);
+    color:#43251F;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+}
+
+.timer h1{
+    font-size:60px;
+    margin:18px;
+}
+
+.timer p{
+    font-size:13px;
+}
+
+.timer-buttons button{
+    background:#FFFDF9;
+    color:#43251F;
+    border:none;
+    border-radius:10px;
+    padding:12px 20px;
+    margin:5px;
+    font-weight:700;
+}
+
+/* CHART */
+
+.chart{
+    height:150px;
+    display:flex;
+    justify-content:space-around;
+    align-items:end;
+    padding-top:15px;
+}
+
+.chart-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:end;
+    height:100%;
+    gap:8px;
+}
+
+.chart-bar{
+    width:17px;
+    background:var(--secondary);
+    border-radius:8px 8px 3px 3px;
+    min-height:5px;
+}
+
+.chart-item small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:75px;
+        padding:18px 6px;
+    }
+
+    .logo{
+        font-size:10px;
+    }
+
+    .tagline,.menu-title{
+        display:none;
+    }
+
+    .nav{
+        margin-top:30px;
+    }
+
+    .nav button{
+        font-size:0;
+        text-align:center;
+        padding:14px 3px;
+    }
+
+    .nav button::first-letter{
+        font-size:20px;
+    }
+
+    .main{
+        margin-left:75px;
+        width:calc(100% - 75px);
+        padding:16px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .notes-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:480px){
+
+    .topbar h1{
+        font-size:19px;
+    }
+
+    .welcome{
+        padding:20px;
+    }
+
+    .welcome h2{
+        font-size:19px;
+    }
+
+    .welcome .emoji{
+        font-size:35px;
+    }
+
+    .stats{
+        gap:9px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .notes-grid{
+        grid-template-columns:1fr;
+    }
+
+    .timer h1{
+        font-size:45px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">Student <span>Hub ☕</span></div>
+
+<p class="tagline">Your personal student space</p>
+
+<div class="nav">
+
+<p class="menu-title">WORKSPACE</p>
+
+<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+
+<button onclick="showPage('todo',this)">✅ To-Do List</button>
+
+<button onclick="showPage('budget',this)">💰 Budget Tracker</button>
+
+<button onclick="showPage('timetable',this)">📚 Study Timetable</button>
+
+<p class="menu-title">PRODUCTIVITY</p>
+
+<button onclick="showPage('notes',this)">📝 My Notes</button>
+
+<button onclick="showPage('focus',this)">🍅 Focus Timer</button>
+
+<button onclick="showPage('progress',this)">📊 My Progress</button>
+
+</div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<div class="topbar">
+
+<div>
+<h1 id="pageTitle">Dashboard ☕</h1>
+<p>Organize your student life, one day at a time.</p>
+</div>
+
+<button class="theme" onclick="toggleDark()">🌙</button>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="welcome">
+
+<div>
+<h2>Hello, Student! 🤎</h2>
+<p>Your dreams are valid. Your hard work matters.</p>
+<p id="currentDate"></p>
+</div>
+
+<div class="emoji">☕</div>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+<p class="stat-title">📋 Total Tasks</p>
+<div class="stat-value brown" id="dTotal">0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">✅ Completed</p>
+<div class="stat-value green" id="dDone">0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">⏳ Pending</p>
+<div class="stat-value brown" id="dPending">0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">💸 Total Expenses</p>
+<div class="stat-value red" id="dExpense">₹0</div>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Today's Tasks ✨</h3>
+
+<div id="dashboardTasks"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Today's Study Schedule 📚</h3>
+
+<div id="dashboardClasses"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Daily Productivity 🎯</h3>
+
+<div class="progress">
+<div class="progress-bar" id="dashboardProgress"></div>
+</div>
+
+<p id="progressLabel" style="font-size:12px;color:var(--muted)">
+0% completed
+</p>
+
+</div>
+
+</section>
+
+
+<!-- TODO LIST -->
+
+<section class="page" id="todo">
+
+<div class="card">
+
+<h3>✨ Create New Task</h3>
+
+<form id="taskForm">
+
+<label>Task Name</label>
+<input type="text" id="taskName" placeholder="e.g. Complete Java DSA" required>
+
+<label>Category</label>
+
+<select id="taskCategory">
+<option>Study</option>
+<option>Assignment</option>
+<option>Personal</option>
+<option>College</option>
+<option>Other</option>
+</select>
+
+<label>Deadline</label>
+<input type="date" id="taskDate" required>
+
+<label>Priority</label>
+
+<select id="taskPriority">
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+
+<button class="btn">+ Add Task</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>My Tasks 📝</h3>
+
+<div id="taskList"></div>
+
+</div>
+
+</section>
+
+
+<!-- BUDGET TRACKER -->
+
+<section class="page" id="budget">
+
+<div class="stats">
+
+<div class="card">
+<p class="stat-title">Total Income</p>
+<div class="stat-value green" id="totalIncome">₹0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">Total Expenses</p>
+<div class="stat-value red" id="totalExpense">₹0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">Remaining Balance</p>
+<div class="stat-value brown" id="remainingBalance">₹0</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>💰 Add Transaction</h3>
+
+<form id="moneyForm">
+
+<label>Transaction Type</label>
+
+<select id="moneyType">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<label>Description</label>
+<input type="text" id="moneyName" placeholder="e.g. Pocket Money" required>
+
+<label>Amount (₹)</label>
+<input type="number" id="moneyAmount" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+<label>Category</label>
+
+<select id="moneyCategory">
+<option>Food</option>
+<option>Shopping</option>
+<option>Travel</option>
+<option>Education</option>
+<option>Pocket Money</option>
+<option>Salary</option>
+<option>Other</option>
+</select>
+
+<label>Date</label>
+<input type="date" id="moneyDate" required>
+
+<button class="btn">Save Transaction</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>Transaction History 📊</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="transactionList"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STUDY TIMETABLE -->
+
+<section class="page" id="timetable">
+
+<div class="card">
+
+<h3>📚 Create Study Schedule</h3>
+
+<form id="classForm">
+
+<label>Subject Name</label>
+<input type="text" id="subject" placeholder="e.g. Data Structures" required>
+
+<label>Day</label>
+
+<select id="classDay">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+
+<label>Start Time</label>
+<input type="time" id="startTime" required>
+
+<label>End Time</label>
+<input type="time" id="endTime" required>
+
+<button class="btn">+ Add Class</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>My Weekly Timetable 🗓️</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Day</th>
+<th>Subject</th>
+<th>Start</th>
+<th>End</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="classList"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NOTES -->
+
+<section class="page" id="notes">
+
+<div class="card">
+
+<h3>📝 Create New Note</h3>
+
+<form id="noteForm">
+
+<label>Note Title</label>
+<input type="text" id="noteTitle" placeholder="Enter note title" required>
+
+<label>Your Note</label>
+<textarea id="noteContent" placeholder="Write your thoughts, ideas or study notes..." required></textarea>
+
+<button class="btn">Save Note</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>My Personal Notes 📒</h3>
+
+<div class="notes-grid" id="notesList"></div>
+
+</div>
+
+</section>
+
+
+<!-- FOCUS TIMER -->
+
+<section class="page" id="focus">
+
+<div class="card">
+
+<h3>🍅 Pomodoro Focus Timer</h3>
+
+<div class="timer">
+
+<p>It's time to focus on your dreams!</p>
+
+<h1 id="clock">25:00</h1>
+
+<div class="timer-buttons">
+
+<button onclick="startTimer()">▶ Start</button>
+
+<button onclick="pauseTimer()">⏸ Pause</button>
+
+<button onclick="resetTimer()">↻ Reset</button>
+
+<button onclick="breakTimer()">☕ Break</button>
+
+</div>
+
+</div>
+
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:18px">
+Study for 25 minutes and take a 5-minute break.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- PROGRESS -->
+
+<section class="page" id="progress">
+
+<div class="stats">
+
+<div class="card">
+<p class="stat-title">Total Tasks</p>
+<div class="stat-value brown" id="pTotal">0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">Completed</p>
+<div class="stat-value green" id="pDone">0</div>
+</div>
+
+<div class="card">
+<p class="stat-title">Pending</p>
+<div class="stat-value red" id="pPending">0</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Your Productivity Report 🎯</h3>
+
+<div class="progress">
+<div class="progress-bar" id="reportBar"></div>
+</div>
+
+<h2 id="reportPercent">0%</h2>
+
+<p style="color:var(--muted);font-size:12px;margin-top:10px">
+Keep going! Every small step counts. 🤎
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Weekly Task Performance 📊</h3>
+
+<div class="chart" id="weeklyChart"></div>
+
+</div>
+
+</section>
+
+</main>
+</div>
+
+
+<script>
+
+/* DATA STORAGE */
+
+let tasks=JSON.parse(localStorage.getItem("hubTasks"))||[];
+
+let transactions=JSON.parse(localStorage.getItem("hubMoney"))||[];
+
+let classes=JSON.parse(localStorage.getItem("hubClasses"))||[];
+
+let notes=JSON.parse(localStorage.getItem("hubNotes"))||[];
+
+
+/* LOCAL DATE */
+
+function localDate(){
+
+let d=new Date();
+
+return d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
+
+}
+
+document.getElementById("currentDate").innerText=
+new Date().toDateString();
+
+
+/* NAVIGATION */
+
+function showPage(id,button){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll(".nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
+button.classList.add("active");
+
+let titles={
+dashboard:"Dashboard ☕",
+todo:"My To-Do List ✅",
+budget:"Budget Tracker 💰",
+timetable:"Study Timetable 📚",
+notes:"My Notes 📝",
+focus:"Focus Timer 🍅",
+progress:"My Progress 📊"
+};
+
+document.getElementById("pageTitle").innerText=titles[id];
+
+}
+
+
+/* DARK MODE */
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem("hubTheme",
+document.body.classList.contains("dark")?"dark":"light");
+
+}
+
+if(localStorage.getItem("hubTheme")==="dark"){
+document.body.classList.add("dark");
+}
+
+
+/* SAFE TEXT */
+
+function safe(value){
+
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c]));
+
+}
+
+
+/* SAVE */
+
+function saveAll(){
+
+localStorage.setItem("hubTasks",JSON.stringify(tasks));
+
+localStorage.setItem("hubMoney",JSON.stringify(transactions));
+
+localStorage.setItem("hubClasses",JSON.stringify(classes));
+
+localStorage.setItem("hubNotes",JSON.stringify(notes));
+
+}
+
+
+/* MONEY FORMAT */
+
+function money(n){
+
+return "₹"+Number(n).toLocaleString("en-IN",{
+maximumFractionDigits:2
+});
+
+}
+
+
+/* ADD TASK */
+
+document.getElementById("taskForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+tasks.push({
+
+id:Date.now(),
+name:document.getElementById("taskName").value,
+category:document.getElementById("taskCategory").value,
+date:document.getElementById("taskDate").value,
+priority:document.getElementById("taskPriority").value,
+done:false
+
+});
+
+saveAll();
+updateUI();
+this.reset();
+
+document.getElementById("taskDate").value=localDate();
+
+alert("Task added successfully! 🤎");
+
+});
+
+
+/* TASK HTML */
+
+function taskHTML(t){
+
+return `
+
+<div class="task-item ${t.done?'done':''}">
+
+<div class="task-left">
+
+<input type="checkbox"
+${t.done?'checked':''}
+onchange="toggleTask(${t.id})">
+
+<div>
+
+<strong>${safe(t.name)}</strong>
+
+<small>${safe(t.category)} • ${safe(t.date)} • ${safe(t.priority)}</small>
+
+</div>
+
+</div>
+
+<button class="delete" onclick="deleteTask(${t.id})">🗑️</button>
+
+</div>
+
+`;
+
+}
+
+
+/* COMPLETE TASK */
+
+function toggleTask(id){
+
+tasks=tasks.map(t=>{
+
+if(t.id===id)t.done=!t.done;
+
+return t;
+
+});
+
+saveAll();
+updateUI();
+
+}
+
+
+/* DELETE TASK */
+
+function deleteTask(id){
+
+if(confirm("Delete this task?")){
+
+tasks=tasks.filter(t=>t.id!==id);
+
+saveAll();
+updateUI();
+
+}
+
+}
+
+
+/* ADD TRANSACTION */
+
+document.getElementById("moneyForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+transactions.push({
+
+id:Date.now(),
+type:document.getElementById("moneyType").value,
+name:document.getElementById("moneyName").value,
+amount:Number(document.getElementById("moneyAmount").value),
+category:document.getElementById("moneyCategory").value,
+date:document.getElementById("moneyDate").value
+
+});
+
+saveAll();
+updateUI();
+this.reset();
+
+document.getElementById("moneyDate").value=localDate();
+
+alert("Transaction saved! 💰");
+
+});
+
+
+/* DELETE TRANSACTION */
+
+function deleteMoney(id){
+
+if(confirm("Delete transaction?")){
+
+transactions=transactions.filter(t=>t.id!==id);
+
+saveAll();
+updateUI();
+
+}
+
+}
+
+
+/* ADD CLASS */
+
+document.getElementById("classForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let start=document.getElementById("startTime").value;
+
+let end=document.getElementById("endTime").value;
+
+if(start>=end){
+
+alert("End time must be after start time!");
+
+return;
+
+}
+
+classes.push({
+
+id:Date.now(),
+subject:document.getElementById("subject").value,
+day:document.getElementById("classDay").value,
+start:start,
+end:end
+
+});
+
+saveAll();
+updateUI();
+this.reset();
+
+alert("Class added successfully! 📚");
+
+});
+
+
+/* DELETE CLASS */
+
+function deleteClass(id){
+
+classes=classes.filter(c=>c.id!==id);
+
+saveAll();
+updateUI();
+
+}
+
+
+/* NOTES */
+
+document.getElementById("noteForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+notes.push({
+
+id:Date.now(),
+title:document.getElementById("noteTitle").value,
+content:document.getElementById("noteContent").value
+
+});
+
+saveAll();
+updateUI();
+this.reset();
+
+alert("Note saved! 📝");
+
+});
+
+
+/* DELETE NOTE */
+
+function deleteNote(id){
+
+notes=notes.filter(n=>n.id!==id);
+
+saveAll();
+updateUI();
+
+}
+
+
+/* WEEKLY CHART */
+
+function createChart(){
+
+let days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+let today=new Date();
+
+let start=new Date(today);
+
+start.setDate(today.getDate()-today.getDay());
+
+let html="";
+
+days.forEach((day,index)=>{
+
+let d=new Date(start);
+
+d.setDate(start.getDate()+index);
+
+let date=d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
+
+let count=tasks.filter(t=>t.date===date&&t.done).length;
+
+let height=Math.min(115,count*23+5);
+
+html+=`
+
+<div class="chart-item">
+
+<div class="chart-bar" style="height:${height}px"></div>
+
+<small>${day}</small>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("weeklyChart").innerHTML=html;
+
+}
+
+
+/* UPDATE WEBSITE */
+
+function updateUI(){
+
+let total=tasks.length;
+
+let done=tasks.filter(t=>t.done).length;
+
+let pending=total-done;
+
+let percent=total?Math.round(done/total*100):0;
+
+
+/* DASHBOARD STATS */
+
+document.getElementById("dTotal").innerText=total;
+
+document.getElementById("dDone").innerText=done;
+
+document.getElementById("dPending").innerText=pending;
+
+
+/* PROGRESS */
+
+document.getElementById("dashboardProgress").style.width=percent+"%";
+
+document.getElementById("progressLabel").innerText=percent+"% completed";
+
+document.getElementById("reportBar").style.width=percent+"%";
+
+document.getElementById("reportPercent").innerText=percent+"%";
+
+
+/* PROGRESS PAGE */
+
+document.getElementById("pTotal").innerText=total;
+
+document.getElementById("pDone").innerText=done;
+
+document.getElementById("pPending").innerText=pending;
+
+
+/* TASKS */
+
+document.getElementById("taskList").innerHTML=
+
+tasks.length?tasks.slice().reverse().map(taskHTML).join(""):
+
+'<div class="empty">No tasks yet. Add your first task! 🤎</div>';
+
+
+let today=localDate();
+
+let todayTasks=tasks.filter(t=>t.date===today);
+
+document.getElementById("dashboardTasks").innerHTML=
+
+todayTasks.length?todayTasks.map(taskHTML).join(""):
+
+'<div class="empty">No tasks for today 🌸</div>';
+
+
+/* EXPENSE CALCULATION */
+
+let income=0;
+
+let expense=0;
+
+transactions.forEach(t=>{
+
+if(t.type==="income")income+=t.amount;
+
+else expense+=t.amount;
+
+});
+
+document.getElementById("totalIncome").innerText=money(income);
+
+document.getElementById("totalExpense").innerText=money(expense);
+
+document.getElementById("remainingBalance").innerText=money(income-expense);
+
+document.getElementById("dExpense").innerText=money(expense);
+
+
+/* TRANSACTIONS */
+
+document.getElementById("transactionList").innerHTML=
+
+transactions.length?
+
+transactions.slice().reverse().map(t=>`
+
+<tr>
+
+<td>${safe(t.name)}</td>
+
+<td>${safe(t.category)}</td>
+
+<td>${safe(t.type)}</td>
+
+<td class="${t.type==="income"?"green":"red"}">
+
+${t.type==="income"?"+":"-"}${money(t.amount)}
+
+</td>
+
+<td>
+<button class="delete" onclick="deleteMoney(${t.id})">🗑️</button>
+</td>
+
+</tr>
+
+`).join(""):
+
+'<tr><td colspan="5" class="empty">No transactions yet.</td></tr>';
+
+
+/* TIMETABLE */
+
+let days=[
+"Monday","Tuesday","Wednesday","Thursday",
+"Friday","Saturday","Sunday"
+];
+
+let sorted=classes.slice().sort((a,b)=>{
+
+let diff=days.indexOf(a.day)-days.indexOf(b.day);
+
+return diff||a.start.localeCompare(b.start);
+
+});
+
+document.getElementById("classList").innerHTML=
+
+sorted.length?
+
+sorted.map(c=>`
+
+<tr>
+
+<td>${safe(c.day)}</td>
+
+<td>${safe(c.subject)}</td>
+
+<td>${safe(c.start)}</td>
+
+<td>${safe(c.end)}</td>
+
+<td>
+<button class="delete" onclick="deleteClass(${c.id})">🗑️</button>
+</td>
+
+</tr>
+
+`).join(""):
+
+'<tr><td colspan="5" class="empty">No classes added yet.</td></tr>';
+
+
+/* TODAY'S CLASSES */
+
+let dayNames=[
+"Sunday","Monday","Tuesday","Wednesday",
+"Thursday","Friday","Saturday"
+];
+
+let todayName=dayNames[new Date().getDay()];
+
+let todayClasses=sorted.filter(c=>c.day===todayName);
+
+document.getElementById("dashboardClasses").innerHTML=
+
+todayClasses.length?
+
+todayClasses.map(c=>`
+
+<div class="task-item">
+
+<div>
+<strong>${safe(c.subject)}</strong>
+<small>${safe(c.start)} - ${safe(c.end)}</small>
+</div>
+
+</div>
+
+`).join(""):
+
+'<div class="empty">No classes scheduled today 📚</div>';
+
+
+/* NOTES */
+
+document.getElementById("notesList").innerHTML=
+
+notes.length?
+
+notes.slice().reverse().map(n=>`
+
+<div class="note">
+
+<h4>${safe(n.title)}</h4>
+
+<p>${safe(n.content)}</p>
+
+<button class="delete" onclick="deleteNote(${n.id})">Delete 🗑️</button>
+
+</div>
+
+`).join(""):
+
+'<div class="empty">Your notes will appear here 📝</div>';
+
+
+createChart();
+
+}
+
+
+/* POMODORO TIMER */
+
+let seconds=25*60;
+
+let timer=null;
+
+function showClock(){
+
+let min=Math.floor(seconds/60);
+
+let sec=seconds%60;
+
+document.getElementById("clock").innerText=
+
+String(min).padStart(2,"0")+":"+
+String(sec).padStart(2,"0");
+
+}
+
+function startTimer(){
+
+if(timer)return;
+
+timer=setInterval(()=>{
+
+if(seconds>0){
+
+seconds--;
+
+showClock();
+
+}else{
+
+clearInterval(timer);
+
+timer=null;
+
+alert("Focus session completed! Take a break ☕");
+
+}
+
+},1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(timer);
+
+timer=null;
+
+}
+
+function resetTimer(){
+
+pauseTimer();
+
+seconds=25*60;
+
+showClock();
+
+}
+
+function breakTimer(){
+
+pauseTimer();
+
+seconds=5*60;
+
+showClock();
+
+startTimer();
+
+}
+
+
+/* INITIALIZE */
+
+document.getElementById("taskDate").value=localDate();
+
+document.getElementById("moneyDate").value=localDate();
+
+showClock();
+
+updateUI();
+
+</script>
+
+</body>
+</html>
